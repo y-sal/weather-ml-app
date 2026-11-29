@@ -1,0 +1,23 @@
+
+---
+- name: Install Minikube on Production Server
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Download and install Minikube
+      ansible.builtin.get_url:
+        url: https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+        dest: /usr/local/bin/minikube
+        mode: '0755'
+
+    - name: Check Minikube version
+      ansible.builtin.command:
+        cmd: /usr/local/bin/minikube version
+      register: minikube_version
+      changed_when: false
+
+    - name: Display Minikube version
+      ansible.builtin.debug:
+        var: minikube_version.stdout_lines

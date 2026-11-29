@@ -1,0 +1,18 @@
+---
+- name: Deploy Weather ML application to Kubernetes
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Apply Kubernetes Deployment
+      ansible.builtin.command:
+        cmd: kubectl apply -f /home/ubuntu/weather-ml-app/k8s/deployment.yaml
+
+    - name: Apply Kubernetes Service
+      ansible.builtin.command:
+        cmd: kubectl apply -f /home/ubuntu/weather-ml-app/k8s/service.yaml
+
+    - name: Wait for deployment to become ready
+      ansible.builtin.command:
+        cmd: kubectl rollout status deployment/weather-ml-app --timeout=180s
